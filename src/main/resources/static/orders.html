@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras · Sports Store</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="brand" href="/shop.html">
+                <span class="brand-mark">S</span>
+                <span>Sports Store</span>
+            </a>
+            <div class="search" aria-hidden="true">
+                <span>⌕</span>
+                <span>Histórico e faturas</span>
+            </div>
+            <div class="nav-actions">
+                <a class="secondary-button" href="/shop.html">Loja</a>
+                <a class="secondary-button" href="/cart.html">Carrinho</a>
+                <button class="secondary-button" type="button" id="logoutButton">Sair</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="section-heading">
+            <div>
+                <h1>As minhas compras</h1>
+                <p>Consulta encomendas, totais e faturas para pagamento na entrega.</p>
+            </div>
+        </section>
+
+        <div class="empty-state" id="ordersEmpty">
+            <h2>Ainda não fizeste compras</h2>
+            <p>Quando finalizares uma compra, a fatura aparece aqui.</p>
+            <a class="primary-button" href="/shop.html">Ver catálogo</a>
+        </div>
+
+        <section class="order-layout">
+            <div class="order-list" id="orderList"></div>
+            <aside class="invoice-panel" id="invoicePanel">
+                <div class="empty-state is-visible">
+                    <h2>Seleciona uma compra</h2>
+                    <p>A fatura aparece nesta zona.</p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Sports Store · Projeto de Sistemas Distribuídos</span>
+    </footer>
+
+    <script src="/orders.js"></script>
+</body>
+</html>

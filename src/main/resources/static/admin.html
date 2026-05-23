@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Sports Store</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="brand" href="/shop.html">
+                <span class="brand-mark">S</span>
+                <span>Sports Store</span>
+            </a>
+            <div class="search" aria-hidden="true">
+                <span>⚙</span>
+                <span>Gestão de produtos e stock</span>
+            </div>
+            <div class="nav-actions">
+                <a class="secondary-button" href="/shop.html">Loja</a>
+                <a class="secondary-button" href="/cart.html">Carrinho</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shell admin-shell">
+        <section class="section-heading">
+            <div>
+                <h1>Administração</h1>
+                <p>Cria, edita, remove, controla stock e acompanha vendas.</p>
+            </div>
+            <button class="secondary-button" type="button" id="resetForm">Novo produto</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Estatísticas da loja">
+            <article class="stat-card">
+                <span>Faturação total</span>
+                <strong id="totalRevenue">0,00 €</strong>
+            </article>
+            <article class="stat-card">
+                <span>Faturação hoje</span>
+                <strong id="revenueToday">0,00 €</strong>
+            </article>
+            <article class="stat-card">
+                <span>Faturação semana</span>
+                <strong id="revenueThisWeek">0,00 €</strong>
+            </article>
+            <article class="stat-card">
+                <span>Faturação mês</span>
+                <strong id="revenueThisMonth">0,00 €</strong>
+            </article>
+            <article class="stat-card">
+                <span>Vendas</span>
+                <strong id="orderCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Ticket médio</span>
+                <strong id="averageOrder">0,00 €</strong>
+            </article>
+            <article class="stat-card">
+                <span>Unidades vendidas</span>
+                <strong id="totalItems">0</strong>
+            </article>
+        </section>
+
+        <section class="admin-insights" aria-label="Resumo de vendas">
+            <article class="admin-products insight-panel">
+                <div class="catalog-top">
+                    <div>
+                        <h2>Produtos mais vendidos</h2>
+                        <span class="result-count">Top 5 por unidades</span>
+                    </div>
+                </div>
+                <div id="topProducts"></div>
+            </article>
+
+            <article class="admin-products insight-panel">
+                <div class="catalog-top">
+                    <div>
+                        <h2>Produtos menos vendidos</h2>
+                        <span class="result-count">Top 5 com menos unidades vendidas</span>
+                    </div>
+                </div>
+                <div id="leastProducts"></div>
+            </article>
+
+            <article class="admin-products insight-panel">
+                <div class="catalog-top">
+                    <div>
+                        <h2>Melhores clientes</h2>
+                        <span class="result-count">Top 5 por valor</span>
+                    </div>
+                </div>
+                <div id="bestCustomers"></div>
+            </article>
+        </section>
+
+        <section class="admin-products recent-sales" aria-labelledby="recentSalesTitle">
+            <div class="catalog-top">
+                <div>
+                    <h2 id="recentSalesTitle">Últimas vendas</h2>
+                    <span class="result-count" id="recentSalesCount">A carregar...</span>
+                </div>
+            </div>
+            <div id="recentSales"></div>
+        </section>
+
+        <section class="admin-layout">
+            <form class="admin-form" id="productForm">
+                <input type="hidden" id="productId">
+
+                <div class="filter-group">
+                    <label for="name">Nome</label>
+                    <input id="name" name="name" type="text" required>
+                </div>
+
+                <div class="filter-group">
+                    <label for="category">Categoria</label>
+                    <input id="category" name="category" type="text" list="categoryOptions" required>
+                    <datalist id="categoryOptions"></datalist>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="filter-group">
+                        <label for="price">Preço</label>
+                        <input id="price" name="price" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="filter-group">
+                        <label for="stock">Stock</label>
+                        <input id="stock" name="stock" type="number" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="imageUrl">Imagem URL</label>
+                    <input id="imageUrl" name="imageUrl" type="url" required>
+                </div>
+
+                <button class="primary-button" type="submit" id="submitProduct">Guardar produto</button>
+                <p class="form-message" id="formMessage"></p>
+            </form>
+
+            <section class="admin-products" aria-labelledby="adminProductsTitle">
+                <div class="catalog-top">
+                    <div>
+                        <h2 id="adminProductsTitle">Produtos</h2>
+                        <span class="result-count" id="adminCount">A carregar...</span>
+                    </div>
+                    <label class="search admin-search" for="adminSearch">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="adminSearch" placeholder="Filtrar na tabela...">
+                    </label>
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Stock</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Sports Store · Projeto de Sistemas Distribuídos</span>
+    </footer>
+
+    <script src="/admin.js"></script>
+</body>
+</html>

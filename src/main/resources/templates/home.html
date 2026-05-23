@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Sports Store</h1>
+      <input type="text" id="searchBar" placeholder="Pesquisar produtos...">
+      <button onclick="filterByCategory('Futebol')">Futebol</button>
+      <button onclick="filterByCategory('Basquete')">Basquete</button>
+      <button onclick="viewCart()">Carrinho</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="product-list">
+      <!-- Produtos serão listados aqui dinamicamente -->
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Sports Store</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

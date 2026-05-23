@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Store</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="brand" href="/shop.html">
+                <span class="brand-mark">S</span>
+                <span>Sports Store</span>
+            </a>
+
+            <label class="search" for="searchBar">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="searchBar" placeholder="Pesquisar sapatilhas, bicicletas, fitness...">
+            </label>
+
+            <div class="nav-actions">
+                <span class="session-user" id="sessionUser"></span>
+                <button class="secondary-button" type="button" id="clearFilters">Limpar</button>
+                <a class="secondary-button" href="/orders.html">Compras</a>
+                <a class="icon-button" href="/cart.html" aria-label="Abrir carrinho">
+                    <span aria-hidden="true">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="secondary-button" type="button" id="logoutButton">Sair</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <h1>Equipamento pronto para qualquer treino</h1>
+                <p>Encontra material de futebol, running, fitness, ciclismo e outdoor numa experiência simples, rápida e pensada para comprar sem complicar.</p>
+            </div>
+            <aside class="hero-panel" aria-label="Vantagens da loja">
+                <div class="hero-stat">
+                    <span>Envio em compras superiores a</span>
+                    <strong>45€</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>Categorias organizadas por modalidade</span>
+                    <strong>10</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>Compra rápida com carrinho local</span>
+                    <strong>24h</strong>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Benefícios">
+        <div class="trust-grid">
+            <div class="trust-item"><strong>Recolha em loja</strong><span>Fluxo inspirado em retalho desportivo real.</span></div>
+            <div class="trust-item"><strong>Devoluções simples</strong><span>Confiança visível antes da compra.</span></div>
+            <div class="trust-item"><strong>Pagamento seguro</strong><span>Informação curta e fácil de validar.</span></div>
+            <div class="trust-item"><strong>Produtos por desporto</strong><span>Pesquisa e filtros sempre disponíveis.</span></div>
+        </div>
+    </section>
+
+    <main class="shell">
+        <section aria-labelledby="sportsTitle">
+            <div class="section-heading">
+                <div>
+                    <h2 id="sportsTitle">Comprar por modalidade</h2>
+                    <p>Atalhos rápidos para os desportos mais procurados.</p>
+                </div>
+            </div>
+            <div class="category-row" id="sportCards"></div>
+        </section>
+
+        <section class="shop-layout" aria-labelledby="catalogTitle">
+            <aside class="filters">
+                <h3>Filtros</h3>
+                <div class="filter-group">
+                    <label for="categoryFilter">Modalidade</label>
+                    <select id="categoryFilter">
+                        <option value="Todas">Todas</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortProducts">Ordenar</label>
+                    <select id="sortProducts">
+                        <option value="featured">Destaques</option>
+                        <option value="priceAsc">Preço mais baixo</option>
+                        <option value="priceDesc">Preço mais alto</option>
+                        <option value="nameAsc">Nome A-Z</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Pesquisa rápida</label>
+                    <div class="chips" id="quickChips"></div>
+                </div>
+            </aside>
+
+            <div>
+                <div class="catalog-top">
+                    <div>
+                        <h2 id="catalogTitle">Produtos em destaque</h2>
+                        <span class="result-count" id="resultCount">A carregar produtos...</span>
+                    </div>
+                    <a class="secondary-button" href="/cart.html">Ver carrinho</a>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <h3>Nenhum produto encontrado</h3>
+                    <p>Experimenta limpar os filtros ou pesquisar outra modalidade.</p>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Sports Store · Projeto de Sistemas Distribuídos</span>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

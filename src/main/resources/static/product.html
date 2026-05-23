@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto · Sports Store</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="brand" href="/shop.html">
+                <span class="brand-mark">S</span>
+                <span>Sports Store</span>
+            </a>
+            <div class="search" aria-hidden="true">
+                <span>🔎</span>
+                <span id="navProductName">Detalhe do produto</span>
+            </div>
+            <div class="nav-actions">
+                <a class="secondary-button" href="/shop.html">Voltar à loja</a>
+                <a class="icon-button" href="/cart.html" aria-label="Abrir carrinho">
+                    <span aria-hidden="true">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <div class="empty-state" id="productError">
+            <h1>Produto não encontrado</h1>
+            <p>O produto pode ter sido removido ou o link não está correto.</p>
+            <a class="primary-button" href="/shop.html">Ver catálogo</a>
+        </div>
+
+        <article class="product-detail" id="productDetail" hidden>
+            <section class="detail-hero">
+                <div class="detail-media">
+                    <img id="productImage" src="" alt="">
+                    <span class="badge" id="productCategory"></span>
+                </div>
+
+                <div class="detail-info">
+                    <span class="product-category" id="productCategoryLabel"></span>
+                    <h1 id="productName"></h1>
+                    <p class="detail-description" id="productDescription"></p>
+                    <span class="rating" id="productRating"></span>
+
+                    <div class="detail-buybox">
+                        <div>
+                            <span class="price" id="productPrice"></span>
+                            <p id="shippingMessage"></p>
+                        </div>
+                        <div class="quantity detail-quantity">
+                            <button type="button" id="decreaseQuantity" aria-label="Diminuir quantidade">−</button>
+                            <span id="quantity">1</span>
+                            <button type="button" id="increaseQuantity" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                        <button class="primary-button" type="button" id="addToCartButton">Adicionar ao carrinho</button>
+                    </div>
+
+                    <div class="detail-perks">
+                        <div><strong>Recolha em loja</strong><span>Disponível sem custos adicionais.</span></div>
+                        <div><strong>Devolução fácil</strong><span>Compra simulada com confiança.</span></div>
+                        <div><strong>Pagamento seguro</strong><span>Pronto para integração futura.</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="detail-grid" aria-label="Detalhes do produto">
+                <div class="detail-panel">
+                    <h2>Características</h2>
+                    <ul id="featureList"></ul>
+                </div>
+                <div class="detail-panel">
+                    <h2>Especificações</h2>
+                    <dl id="specList"></dl>
+                </div>
+            </section>
+
+            <section aria-labelledby="relatedTitle">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="relatedTitle">Produtos relacionados</h2>
+                        <p>Outras opções dentro da mesma modalidade.</p>
+                    </div>
+                </div>
+                <div class="product-grid" id="relatedProducts"></div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Sports Store · Projeto de Sistemas Distribuídos</span>
+    </footer>
+
+    <script src="/product.js"></script>
+</body>
+</html>

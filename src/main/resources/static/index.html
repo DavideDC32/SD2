@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login · Sports Store</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-page">
+    <main class="login-screen">
+        <section class="login-hero" aria-label="Apresentação">
+            <a class="brand login-brand" href="/">
+                <span class="brand-mark">S</span>
+                <span>Sports Store</span>
+            </a>
+            <div>
+                <h1>Entra na tua loja de desporto</h1>
+                <p>Faz login para comprar, consultar produtos e gerir o teu carrinho. Para modo administrador usa <strong>admin</strong> como nome e password.</p>
+            </div>
+        </section>
+
+        <section class="auth-panel" aria-labelledby="authTitle">
+            <div class="auth-tabs" role="tablist" aria-label="Autenticação">
+                <button class="auth-tab is-active" type="button" id="loginTab">Login</button>
+                <button class="auth-tab" type="button" id="registerTab">Criar conta</button>
+            </div>
+
+            <form id="authForm">
+                <h2 id="authTitle">Login</h2>
+                <p id="authSubtitle">Usa o teu nome e password para entrar.</p>
+
+                <div class="filter-group">
+                    <label for="username">Nome</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="filter-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+
+                <button class="primary-button" type="submit" id="authSubmit">Entrar</button>
+                <p class="form-message" id="authMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="/auth.js"></script>
+</body>
+</html>

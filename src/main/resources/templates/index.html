@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sports Store</title>
+    <!-- Você pode adicionar o estilo aqui -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <h1>Bem-vindo à Sports Store!</h1>
+    <p>Produtos disponíveis para compra:</p>
+    
+    <!-- Exemplo de como renderizar dados dinamicamente -->
+    <ul>
+        <li th:each="product : ${products}" th:text="${product.name}">Produto</li>
+    </ul>
+
+    <!-- Formulário para cadastro de produtos -->
+    <form th:action="@{/addProduct}" method="post">
+        <input type="text" name="productName" placeholder="Nome do produto" required>
+        <button type="submit">Adicionar produto</button>
+    </form>
+</body>
+</html>
